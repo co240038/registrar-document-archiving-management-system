@@ -21,10 +21,10 @@ const INDEX_HTML_PATH = path.join(__dirname, '../dist/index.html');
 // process, and it reads nothing from the environment.
 const { isDev, devServerUrl, devTools } = resolveRuntimeMode({ isPackaged: app.isPackaged });
 
-// build/ is not inside the asar: electron-builder copies build/icon.png to
-// resources/icon.png (extraResources) and points the exe at build/icon.ico.
+// The app icons stay outside the generated build output so the source tree can
+// be built without committing generated files.
 const WINDOW_ICON_PATH = isDev
-  ? path.join(__dirname, '../build/icon.png')
+  ? path.join(__dirname, '../assets/app-icon.png')
   : path.join(process.resourcesPath, 'icon.png');
 
 // Q6: the only pages allowed to call IPC are the ones this process loads into
