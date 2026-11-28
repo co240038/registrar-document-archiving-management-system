@@ -49,6 +49,8 @@ npm run build
 
 Vitest is configured, but this repository currently has no test files; `npm test` therefore reports no tests and exits successfully. `npm run build` checks TypeScript and creates the renderer build in `dist/`.
 
+The GitHub Actions workflow runs these source checks and the renderer build. It skips dependency lifecycle scripts, so it does not build the native SQLite addon or package the Electron application.
+
 To package a Windows installer:
 
 ```bash
