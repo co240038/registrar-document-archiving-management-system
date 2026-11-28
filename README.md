@@ -1,47 +1,65 @@
 # AdZU Registrar Document Archiving System
 
-An offline desktop application for the Ateneo de Zamboanga University Registrar's Office to digitize, organize, archive, and retrieve student records. The application is built with Electron, React, TypeScript, and SQLite.
+An offline-first Windows desktop application for the Ateneo de Zamboanga University Registrar's Office to organize student records, import or scan documents, and search the local archive. It is built with Electron, React, TypeScript, and SQLite.
 
-## Download
+## Download and documentation
 
-Download the Windows installer from the [v1.1.1 GitHub Release](https://github.com/co240038/registrar-document-archiving-management-system/releases/tag/v1.1.1).
+The current release is **v1.1.1**. Download the [Windows installer](https://github.com/co240038/registrar-document-archiving-management-system/releases/download/v1.1.1/AdZU.Registrar.Archive.Setup.1.1.1.exe) or view the [release notes and assets](https://github.com/co240038/registrar-document-archiving-management-system/releases/tag/v1.1.1).
 
-Read the [system documentation](docs/Registrar%20Archiving%20System%20Documentation.pdf) for additional information.
+For requirements, workflows, and interface design, see the [system documentation](docs/Registrar%20Archiving%20System%20Documentation.pdf).
+
+> **Screenshots:** No verified application captures are published in this repository yet. The system documentation contains the interface design reference.
 
 ## Features
 
-- Manage student records, documents, folders, and document types.
-- Import and scan documents, then search and retrieve them from the archive.
-- Use role-based Admin and Staff accounts, with activity logging and configurable permissions.
+- Manage student records, document types, folders, and archived files.
+- Import files or scan documents, add student and academic-year details, then search and retrieve records.
+- Use role-based Admin and Staff accounts, permissions, activity logging, and recycle-bin recovery.
 - Back up and restore the local database and archive.
-- Run offline as a Windows desktop application.
+- Work offline; database and archive files are stored locally on the computer.
 
 ## Run from source
 
 ### Requirements
 
-- Windows
-- Node.js 18 or later (npm 9 or later)
+- Windows for the desktop application and Windows installer.
+- Node.js 22.x and npm (included with Node.js).
+- Git to clone the repository.
 
 ### Setup
 
 ```bash
-npm install
-npx @electron/rebuild -f -w better-sqlite3
+git clone https://github.com/co240038/registrar-document-archiving-management-system.git
+cd registrar-document-archiving-management-system
+npm ci
+npm run rebuild
 npm run dev
 ```
 
-To build a Windows installer from source:
+`npm run dev` starts the Vite development server and opens the Electron desktop window. Run the app through that window; opening the Vite URL in a regular browser does not provide the desktop bridge used for saving and other native features.
+
+### Checks and build
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+Vitest is configured, but this repository currently has no test files; `npm test` therefore reports no tests and exits successfully. `npm run build` checks TypeScript and creates the renderer build in `dist/`.
+
+To package a Windows installer:
 
 ```bash
 npm run build:win
 ```
 
-The generated installer is written to `release/`. Build output and dependencies are excluded from Git.
+The installer is written to `release/`. Build output and dependencies are excluded from Git.
 
-## Default test accounts
+## First-run accounts
 
-The application creates these accounts on first launch:
+On a new local database, the application creates these accounts:
 
 | Role | Username | Password |
 |---|---|---|
